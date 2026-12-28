@@ -2,50 +2,57 @@
 <html lang="da"><head><meta charset="utf-8">
 <title>Fra gaden til Don</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#25091d">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#101214">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.0/dist/maplibre-gl.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Barlow:wght@500;700&display=swap">
 <style>
-:root{color-scheme:dark;--ink:#25091d;--plum:#4a1236;--cream:#ffeed6;--teal:#1fd0b5;--coral:#ff7a4d;--gold:#ffc94a;--top:env(safe-area-inset-top,0px)}
+:root{color-scheme:dark;--ink:#101214;--plum:#1e2226;--cream:#e6e1d6;--teal:#c9a24b;--coral:#8f1d1a;--gold:#d8b45a;--top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;min-width:0}html,body{height:100%}
-body{margin:0;background:#1a0615;color:var(--cream);font:600 17px/1.4 Nunito,system-ui,sans-serif;overflow:hidden;position:fixed;inset:0;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
-h1,h2,button{font-family:"Lilita One",Nunito,sans-serif;font-weight:400}
+body{margin:0;background:#08090a;color:var(--cream);font:500 17px/1.4 Barlow,system-ui,sans-serif;overflow:hidden;position:fixed;inset:0;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+h1,h2,button{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:600}
 h1{font-size:36px;line-height:1;margin:0}h2{font-size:25px;line-height:1.1;margin:0}p{margin:0}
 #map{position:absolute;inset:0}
 #hud{position:absolute;z-index:4;top:calc(10px + var(--top));left:12px;right:12px;display:flex;gap:8px}
 #hud>*{background:var(--ink);border-radius:22px;height:44px;display:flex;align-items:center;padding:0 14px;gap:8px;white-space:nowrap}
-#cash{font:400 21px "Lilita One",sans-serif;color:var(--gold)}#pk{font-size:14px}
-#heat{flex:1;font-size:14px}.bar{height:10px;border-radius:9px;background:#6d2a52;overflow:hidden;flex:1}.bar i{display:block;height:100%;background:var(--coral);transition:width .4s}
+#cash{font:600 21px Oswald,"Arial Narrow",sans-serif;color:var(--gold)}#pk{font-size:14px}
+#heat{flex:1;font-size:14px}.bar{height:10px;border-radius:9px;background:#30353b;overflow:hidden;flex:1}.bar i{display:block;height:100%;background:var(--coral);transition:width .4s}
 #panel{position:absolute;z-index:4;left:0;right:0;bottom:0;max-width:520px;margin:auto;padding:18px 18px calc(16px + env(safe-area-inset-bottom,0px));display:grid;gap:11px;background:var(--ink);border-radius:26px 26px 0 0;max-height:72%;overflow-y:auto}
 #panel:empty{display:none}
-button{font-size:19px;line-height:1.15;min-height:54px;padding:9px 14px;border:0;border-radius:16px;background:var(--teal);color:#06302a;width:100%;box-shadow:0 5px 0 #0d8f7c;margin-bottom:5px;touch-action:manipulation;cursor:pointer}
-button:active{transform:translateY(4px);box-shadow:none}button small{display:block;font:600 14px/1.3 Nunito,sans-serif;margin-top:2px}
-button.b{background:var(--coral);color:#3a0f05;box-shadow:0 5px 0 #b84523}button.c{background:var(--plum);color:var(--cream);box-shadow:0 5px 0 #2f0a22}
-button.l{background:none;box-shadow:none;color:#e0b7c9;font:800 14px Nunito,sans-serif;min-height:44px;margin:0}
-button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}button:disabled{opacity:.5}
+button{font-size:19px;line-height:1.15;min-height:54px;padding:9px 14px;border:0;border-radius:16px;background:var(--teal);color:#14100a;width:100%;box-shadow:0 5px 0 #7a5f22;margin-bottom:5px;touch-action:manipulation;cursor:pointer}
+button:active{transform:translateY(4px);box-shadow:none}button small{display:block;font:600 14px/1.3 Barlow,sans-serif;margin-top:2px}
+button.b{background:var(--coral);color:#f3e9df;box-shadow:0 5px 0 #4d0f0d}button.c{background:var(--plum);color:var(--cream);box-shadow:0 5px 0 #0a0b0c}
+button.l{background:none;box-shadow:none;color:#9a9c9e;font:700 14px Barlow,sans-serif;min-height:44px;margin:0}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}button:disabled{opacity:.38;pointer-events:none}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row{display:flex;justify-content:space-between;gap:12px}
 form{display:grid;grid-template-columns:1fr auto;gap:8px;margin:0}form button{width:auto;margin:0;min-height:50px;box-shadow:none}
-input{width:100%;height:50px;border:2px solid #8a3d69;border-radius:14px;background:var(--plum);color:var(--cream);font:800 17px Nunito,sans-serif;padding:0 14px;-webkit-user-select:text;user-select:text}input::placeholder{color:#d59dba}
-.fine{font-size:13px;color:#e0b7c9}
+input{width:100%;height:50px;border:2px solid #3d434a;border-radius:14px;background:var(--plum);color:var(--cream);font:700 17px Barlow,sans-serif;padding:0 14px;-webkit-user-select:text;user-select:text}input::placeholder{color:#74787c}
+.fine{font-size:13px;color:#9a9c9e}
 #pin{position:absolute;z-index:3;left:50%;top:50%;width:44px;height:58px;margin:-56px 0 0 -22px;pointer-events:none}
 #drive{position:absolute;inset:0;z-index:3;touch-action:none}
 #ctl{position:absolute;z-index:5;left:14px;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;align-items:end;justify-content:space-between;max-width:520px;margin:auto;pointer-events:none}
 #ctl button{pointer-events:auto;width:92px;height:72px;margin:0}#ctl div{flex:1;text-align:center;background:var(--ink);border-radius:16px;padding:9px;font-size:15px;min-height:54px}
-#ctl b{display:block;font:400 22px "Lilita One",sans-serif;color:var(--gold)}
-.pop{position:absolute;z-index:6;left:10px;right:10px;top:26%;text-align:center;font:400 36px/1.05 "Lilita One",sans-serif;color:var(--gold);text-shadow:0 0 6px var(--ink),0 3px 0 var(--ink),3px 0 0 var(--ink),-3px 0 0 var(--ink),0 -3px 0 var(--ink);animation:up 1.5s both;pointer-events:none}
+#ctl b{display:block;font:600 22px Oswald,"Arial Narrow",sans-serif;color:var(--gold)}
+.pop{position:absolute;z-index:6;left:10px;right:10px;top:26%;text-align:center;font:600 36px/1.05 Oswald,"Arial Narrow",sans-serif;color:var(--gold);text-shadow:0 0 6px var(--ink),0 3px 0 var(--ink),3px 0 0 var(--ink),-3px 0 0 var(--ink),0 -3px 0 var(--ink);animation:up 1.5s both;pointer-events:none}
 @keyframes up{from{transform:translateY(30px) scale(.6)}20%{transform:scale(1.06)}80%{opacity:1}to{transform:translateY(-30px);opacity:0}}
 .alarm{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .2s;box-shadow:inset 0 0 70px 24px #ff3b3b}.alarm.on{opacity:.75}
 .who{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center}.who svg{width:96px;height:96px;border-radius:20px;background:var(--coral)}
-.who p{background:var(--cream);color:var(--ink);border-radius:16px;padding:12px 14px;font-weight:800}
-.tag{background:var(--gold);color:#3a2300;font:400 17px "Lilita One",sans-serif;border-radius:14px;padding:7px 12px;border:3px solid var(--ink);cursor:pointer}.tag.home{background:var(--teal);color:#06302a}
+.who p{background:var(--cream);color:var(--ink);border-radius:16px;padding:12px 14px;font-weight:700}
+.tag{background:var(--gold);color:#14100a;font:600 17px Oswald,"Arial Narrow",sans-serif;border-radius:14px;padding:7px 12px;border:3px solid var(--ink);cursor:pointer}.tag.home{background:var(--teal);color:#14100a}
 .cop{width:24px;height:44px}.cop .z{position:absolute;left:50%;top:50%;border-radius:50%;background:rgba(74,163,255,.2);border:2px solid rgba(120,190,255,.75);transform:translate(-50%,-50%)}.cop.hunt .z{background:rgba(255,59,59,.25);border-color:#ff5b5b}
 .cop svg{position:absolute;inset:0}
 .maplibregl-ctrl-top-left{top:calc(58px + var(--top))!important}.maplibregl-ctrl-attrib{font-size:11px;color:#222}
-[hidden]{display:none!important}.firm{background:#361029;border-radius:18px;padding:13px;display:grid;gap:8px}.pl{display:grid;justify-items:center;cursor:pointer;padding:3px}.pl b{background:var(--ink);border-radius:9px;padding:1px 8px;font-size:13px;margin-top:-3px}.driving .pl{opacity:.75}.shop{display:flex;align-items:center;gap:12px;text-align:left}.shop span{flex:1}.shop svg{flex:none}.shop b{color:var(--gold)}.goal{display:grid;gap:5px;font-size:15px}.firm button.c{background:#6d2a52}
+button,input,.firm,.tag,.who p,.who svg,#ctl div,#hud>*{border-radius:4px!important}#panel{border-radius:0;border-top:1px solid #3d434a}
+button{box-shadow:none!important;margin-bottom:0;letter-spacing:.01em}button:active{transform:none;filter:brightness(1.25)}button.b{color:#f3e9df}button.c{border:1px solid #3d434a}button.l{letter-spacing:0}
+.bar,.bar i{border-radius:1px!important}.who svg{background:#0b0c0d}.who p{background:none;color:var(--cream);padding:0;font-size:19px;font-weight:500;line-height:1.35}
+.tag{border:1px solid #000!important}.pop{animation:in 1.5s both!important;font-size:30px!important;text-shadow:0 2px 14px #000,0 0 3px #000!important}@keyframes in{0%{opacity:0}12%,80%{opacity:1}100%{opacity:0}}
+.pl svg{background:#101214;border:1px solid #4a5057;border-radius:3px;padding:5px;width:40px;height:40px}.pl b{border-radius:2px!important;background:#101214!important}
+.shop svg{padding:4px;background:#101214;border-radius:3px}.cop svg{overflow:visible}
+#map{filter:contrast(1.05) saturate(.85)}
+[hidden]{display:none!important}.firm{background:#181b1e;border-radius:18px;padding:13px;display:grid;gap:8px}.pl{display:grid;justify-items:center;cursor:pointer;padding:3px}.pl b{background:var(--ink);border-radius:9px;padding:1px 8px;font-size:13px;margin-top:-3px}.driving .pl{opacity:.75}.shop{display:flex;align-items:center;gap:12px;text-align:left}.shop span{flex:1}.shop svg{flex:none}.shop b{color:var(--gold)}.goal{display:grid;gap:5px;font-size:15px}.firm button.c{background:#30353b}
 @media (prefers-reduced-motion:reduce){.pop{animation-duration:2s}}
 </style></head><body>
 <div id="map"></div><div class="alarm" id="alarm"></div>
-<svg id="pin" viewBox="0 0 44 58" aria-hidden="true"><path d="M22 56Q4 34 4 21a18 18 0 0 1 36 0q0 13-18 35z" fill="#ff7a4d" stroke="#25091d" stroke-width="3"/><circle cx="22" cy="21" r="7" fill="#ffeed6"/></svg>
+<svg id="pin" viewBox="0 0 44 58" aria-hidden="true"><path d="M22 56Q4 34 4 21a18 18 0 0 1 36 0q0 13-18 35z" fill="#a3201d" stroke="#000" stroke-width="2"/><circle cx="22" cy="21" r="7" fill="#ffeed6"/></svg>
 <div id="hud" hidden><div id="cash"></div><div id="pk"></div><div id="heat"><span>Politi</span><div class="bar"><i id="hb"></i></div></div></div>
 <div id="drive" hidden></div>
 <div id="ctl" hidden><button class="c" id="uturn">Vend</button><div><b id="dist"></b><span id="tip">Swipe til siden for at dreje</span></div><button class="b" id="gas">Gas</button></div>
@@ -110,41 +117,43 @@ const nearest=(p,max=1e9)=>{let b=-1,bd=max;G.n.forEach((n,i)=>{if(n.c!=G.main||
 /* ---------- kort ---------- */
 const src={'source':'om'},ln=(id,cls,color,w,o={})=>({id,type:'line',...src,'source-layer':'transportation',minzoom:o.min||5,filter:['match',['get','class'],cls,true,false],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':color,'line-width':['interpolate',['exponential',1.6],['zoom'],...w]}});
 const nm=['coalesce',['get','name:da'],['get','name:latin'],['get','name']];
-const txt=(id,layer,filter,size,color,o={})=>({id,type:'symbol',...src,'source-layer':layer,...(o.min?{minzoom:o.min}:{}),...(o.max?{maxzoom:o.max}:{}),filter,layout:{'text-field':nm,'text-font':['Noto Sans Regular'],'text-size':size,...(o.line?{'symbol-placement':'line'}:{'text-max-width':8})},paint:{'text-color':color,'text-halo-color':'#25091d','text-halo-width':1.6}});
+const txt=(id,layer,filter,size,color,o={})=>({id,type:'symbol',...src,'source-layer':layer,...(o.min?{minzoom:o.min}:{}),...(o.max?{maxzoom:o.max}:{}),filter,layout:{'text-field':nm,'text-font':['Noto Sans Regular'],'text-size':size,...(o.line?{'symbol-placement':'line'}:{'text-max-width':8})},paint:{'text-color':color,'text-halo-color':'#0c0d0f','text-halo-width':1.6}});
 const cls=(...a)=>['match',['get','class'],a,true,false],fc=f=>({type:'FeatureCollection',features:f}),EMPTY=fc([]);
 const style={version:8,projection:{type:'globe'},glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
 sources:{om:{type:'vector',url:TJ},own:{type:'geojson',data:EMPTY},route:{type:'geojson',data:EMPTY},ahead:{type:'geojson',data:EMPTY}},
-layers:[{id:'bg',type:'background',paint:{'background-color':'#3a122e'}},
-{id:'park',type:'fill',...src,'source-layer':'landcover',filter:cls('wood','grass'),paint:{'fill-color':'#2d2f33','fill-opacity':.8}},
-{id:'park2',type:'fill',...src,'source-layer':'landuse',filter:cls('park','cemetery','pitch'),paint:{'fill-color':'#2c3a36'}},
-{id:'water',type:'fill',...src,'source-layer':'water',paint:{'fill-color':'#0f4552'}},
-{id:'ww',type:'line',...src,'source-layer':'waterway',minzoom:9,paint:{'line-color':'#0f4552','line-width':2}},
-{id:'land',type:'line',...src,'source-layer':'boundary',filter:['all',['==',['get','admin_level'],2],['!=',['get','maritime'],1]],paint:{'line-color':'#c0638f','line-width':1}},
-ln('r0',['path','service'],'#552040',[14,.4,17,2.5,19,7],{min:15}),ln('r1',['minor','track','busway'],'#7d3560',[12,.4,14,1.4,17,11,19,34],{min:12}),ln('r2',['secondary','tertiary'],'#9c4672',[9,.4,14,3,17,15,19,44],{min:9}),ln('r3',['motorway','trunk','primary'],'#c96a72',[5,.4,10,1.4,14,4,17,18,19,52]),
-{id:'own',type:'line',source:'own',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#1fd0b5','line-width':['interpolate',['exponential',1.6],['zoom'],11,1.5,14,3,17,11,19,34],'line-opacity':.7}},
-{id:'route',type:'line',source:'route',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#ffc94a','line-width':['interpolate',['linear'],['zoom'],13,3,17,5],'line-dasharray':[.2,2]}},
-{id:'ahead',type:'line',source:'ahead',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#ffeed6','line-width':6,'line-opacity':.9}},
-{id:'b3',type:'fill-extrusion',...src,'source-layer':'building',minzoom:15,paint:{'fill-extrusion-color':'#5a1c44','fill-extrusion-height':['min',['coalesce',['get','render_height'],6],22],'fill-extrusion-opacity':.55}},
-txt('t1','transportation_name',['!=',['get','class'],'path'],['interpolate',['linear'],['zoom'],14,11,18,15],'#ffd9e6',{line:1,min:14}),
-txt('t2','place',cls('suburb','village','town','quarter'),14,'#ffd9b0',{min:9,max:16}),txt('t3','place',cls('city'),['interpolate',['linear'],['zoom'],4,13,10,21],'#ffeed6',{min:3.5,max:14}),txt('t4','place',cls('country'),14,'#ffc94a',{max:6})]};
+layers:[{id:'bg',type:'background',paint:{'background-color':'#121416'}},
+{id:'park',type:'fill',...src,'source-layer':'landcover',filter:cls('wood','grass'),paint:{'fill-color':'#141a16','fill-opacity':.8}},
+{id:'park2',type:'fill',...src,'source-layer':'landuse',filter:cls('park','cemetery','pitch'),paint:{'fill-color':'#151d18'}},
+{id:'water',type:'fill',...src,'source-layer':'water',paint:{'fill-color':'#0b171e'}},
+{id:'ww',type:'line',...src,'source-layer':'waterway',minzoom:9,paint:{'line-color':'#0b171e','line-width':2}},
+{id:'land',type:'line',...src,'source-layer':'boundary',filter:['all',['==',['get','admin_level'],2],['!=',['get','maritime'],1]],paint:{'line-color':'#5a5f66','line-width':1}},
+ln('r0',['path','service'],'#1f2327',[14,.4,17,2.5,19,7],{min:15}),ln('r1',['minor','track','busway'],'#2b3036',[12,.4,14,1.4,17,11,19,34],{min:12}),ln('r2',['secondary','tertiary'],'#3b4149',[9,.4,14,3,17,15,19,44],{min:9}),ln('r3',['motorway','trunk','primary'],'#5c5340',[5,.4,10,1.4,14,4,17,18,19,52]),
+{id:'own',type:'line',source:'own',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#8fb072','line-width':['interpolate',['linear'],['zoom'],12,1.5,16,3,18,5],'line-opacity':.55}},
+{id:'route',type:'line',source:'route',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#d8b45a','line-width':['interpolate',['linear'],['zoom'],13,3,17,5],'line-dasharray':[.2,2]}},
+{id:'ahead',type:'line',source:'ahead',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#e6e1d6','line-width':6,'line-opacity':.9}},
+{id:'b3',type:'fill-extrusion',...src,'source-layer':'building',minzoom:15,paint:{'fill-extrusion-color':'#24292e','fill-extrusion-height':['min',['coalesce',['get','render_height'],6],22],'fill-extrusion-opacity':.55}},
+txt('t1','transportation_name',['!=',['get','class'],'path'],['interpolate',['linear'],['zoom'],14,11,18,15],'#8c9096',{line:1,min:14}),
+txt('t2','place',cls('suburb','village','town','quarter'),14,'#9a9c9e',{min:9,max:16}),txt('t3','place',cls('city'),['interpolate',['linear'],['zoom'],4,13,10,21],'#cfcac0',{min:3.5,max:14}),txt('t4','place',cls('country'),14,'#8c9096',{max:6})]};
 let map,car,mk=[],cops=[],ready=false;
 const el=(h,c='')=>{const e=document.createElement('div');e.className=c;e.innerHTML=h;return e};
-const top=(c,p)=>`<svg viewBox="0 0 28 50" width="100%" height="100%"><rect x="1" y="9" width="26" height="9" rx="2" fill="#12040e"/><rect x="1" y="34" width="26" height="9" rx="2" fill="#12040e"/><rect x="3" y="1" width="22" height="48" rx="7" fill="${c}" stroke="#25091d" stroke-width="1.5"/><rect x="6" y="13" width="16" height="9" rx="3" fill="#25091d"/><rect x="7" y="36" width="14" height="6" rx="2" fill="#25091d"/><rect x="5" y="2" width="5" height="4" rx="2" fill="#fff3b0"/><rect x="18" y="2" width="5" height="4" rx="2" fill="#fff3b0"/>${p?'<rect x="4" y="24" width="20" height="9" fill="#fff"/><rect x="7" y="26" width="7" height="5" fill="#ff3b3b"/><rect x="14" y="26" width="7" height="5" fill="#2f7bff"/>':''}</svg>`;
+const top=(c,p)=>`<svg viewBox="0 0 28 50" width="100%" height="100%"><path d="M6 3L-22-88Q14-102 50-88L22 3z" fill="#ffe9b0" opacity=".13"/><path d="M4 6Q5 1 14 1t10 5l1 14v22q0 6-4 7H7q-4-1-4-7V20z" fill="${c}" stroke="#000" stroke-width="1.5"/><path d="M6 17q8-4 16 0l-2 6H8zM8 38h12l1 5H7z" fill="#050607"/><path d="M8 24h12v13H8z" fill="#fff" opacity=".07"/><path d="M5 5l5-2v3l-5 2zM23 5l-5-2v3l5 2z" fill="#fff6d8"/><path d="M5 46h5v2H5zM18 46h5v2h-5z" fill="#d1281f"/>${p?'<path d="M7 27h7v4H7z" fill="#e32a20"/><path d="M14 27h7v4h-7z" fill="#2f7bff"/>':''}</svg>`;
 const mark=(e,p,flat)=>new maplibregl.Marker({element:e,...(flat?{rotationAlignment:'map',pitchAlignment:'map'}:{anchor:'bottom'})}).setLngLat(p).addTo(map);
 const line=p=>({type:'Feature',properties:{},geometry:{type:'LineString',coordinates:p}});
 const setD=(id,f)=>map.getSource(id)?.setData(fc(f));
 
 
 /* ---------- skærme ---------- */
-function show(h,acts={}){panel.innerHTML=h;panel.scrollTop=0;hud();for(const b of panel.querySelectorAll('button[data-a]'))b.onclick=()=>{beep(420,.05);acts[b.dataset.a](b)}}
+function show(h,acts={}){panel.innerHTML=h;panel.scrollTop=0;hud();for(const b of panel.querySelectorAll('button[data-a]'))b.onclick=()=>{if(b.disabled)return;beep(170,.05);acts[b.dataset.a]?.(b)}}
+/* eneste vej til at bruge penge på køb: giver nej, hvis der ikke er nok */
+function pay(c){if(S.cash<c){pop('Du mangler '+kr(Math.ceil(c-S.cash)),'#e0564b');return false}S.cash-=c;return true}
 function hud(){$('hud').hidden=!G;$('cash').textContent=kr(S.cash);$('pk').textContent=(S.bag?S.bag.n:0)+'/'+CAR+' i bilen';$('hb').style.width=Math.min(100,S.heat)+'%'}
 function pop(t,c){document.querySelectorAll('.pop').forEach(e=>e.remove());const e=el('','pop');e.textContent=t;if(c)e.style.color=c;document.body.append(e);setTimeout(()=>e.remove(),1550)}
 function clear(){placing=false;$('pin').setAttribute('hidden','');mk.forEach(m=>m.remove());mk=[];cops.forEach(c=>c.m.remove());cops=[];setD('route',[]);setD('ahead',[]);$('alarm').classList.remove('on')}
 const pad=b=>({top:120,bottom:b||panel.offsetHeight+30,left:50,right:50});
 
 function chooser(msg){G=null;clear();stopAll();car?.remove();car=null;$('pin').removeAttribute('hidden');map.setProjection({type:'globe'});map.setPadding({top:0,bottom:0,left:0,right:0});setInter(true);
-show(`<h1>Hvor starter dit imperium?</h1>${msg?`<p style="color:var(--gold)">${msg}</p>`:'<p>Flyt kortet, så nålen står på din gade. Hvor som helst i verden.</p>'}
-<form id="f"><input id="q" type="search" placeholder="By eller adresse" autocomplete="off" enterkeyhint="search"><button>Søg</button></form><button data-a="go">Start her</button><button data-a="me" class="l">Brug hvor jeg er nu</button><p class="fine">Kun for voksne. Alt er opdigtet. Kort fra OpenStreetMap. Version 4.</p>`,
+show(`<h1>Vælg din gade</h1>${msg?`<p style="color:var(--gold)">${msg}</p>`:'<p>Hvor som helst i verden. Du ejer ingenting her. Endnu.</p>'}
+<form id="f"><input id="q" type="search" placeholder="By eller adresse" autocomplete="off" enterkeyhint="search"><button>Søg</button></form><button data-a="go">Start her</button><button data-a="me" class="l">Brug hvor jeg er nu</button><p class="fine">Kun for voksne. Alt er opdigtet. Kort fra OpenStreetMap. Version 5.</p>`,
 {go:begin,me(b){if(!navigator.geolocation)return;b.textContent='Finder dig...';navigator.geolocation.getCurrentPosition(p=>{b.textContent='Brug hvor jeg er nu';map.flyTo({center:[p.coords.longitude,p.coords.latitude],zoom:16})},()=>{b.textContent='Din placering er slået fra. Søg i stedet.'},{timeout:12000})}});
 offsetPin();let busy=0;
 $('f').onsubmit=async e=>{e.preventDefault();const q=$('q').value.trim();if(!q||Date.now()-busy<1200)return;busy=Date.now();$('q').blur();try{const r=await(await get('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language=da&q='+encodeURIComponent(q))).json();if(r[0])map.flyTo({center:[+r[0].lon,+r[0].lat],zoom:15.5});else pop('Fandt ikke stedet')}catch(x){pop('Ingen forbindelse')}}}
@@ -156,7 +165,7 @@ async function enter(fresh){show('<h2>Lærer gaderne at kende</h2><p>Henter de r
 try{await loadGraph(S.home)}catch(e){G=null;return show('<h2>Kortet svarede ikke</h2><p>Tjek din forbindelse, og prøv igen.</p><button data-a="g">Prøv igen</button><button data-a="n" class="l">Vælg et andet sted</button>',{g:()=>enter(fresh),n:()=>chooser()})}
 const h=G.len>2500?nearest({x:0,y:0},900):-1;if(h<0)return chooser('Der er for få veje her. Flyt nålen tættere på en by.');
 homeN=h;const n=G.n[h];S.home=ll(n.x,n.y);if(fresh)S.pos=S.home;at=nearest(xy(S.pos));if(at<0)at=h;
-map.setProjection({type:'mercator'});car=mark(el(top('#1fd0b5'),'cop'),S.pos,true);car.getElement().style.zIndex=5;
+map.setProjection({type:'mercator'});car=mark(el(top('#7c1714'),'cop'),S.pos,true);car.getElement().style.zIndex=5;
 if(!S.places.length){const d=dijkstra(h),o=[...d].filter(([i,v])=>v>330&&v<750);const a=(o.length?pick(o):[...d].pop())[0],e=dijkstra(a),q=o.filter(([i])=>{const w=e.get(i);return w>330&&w<900});const b=(q.length?pick(q):[h])[0];addP('v',a);addP('x',b)}
 for(const p of S.places){p.n=nearest(xy(p.ll));if(p.n<0)p.n=h}
 if(S.bag){const p=P(S.bag.from);if(p&&p.t!='v')p.a+=S.bag.n;S.bag=null}
@@ -165,25 +174,25 @@ startAll();away();hub()}
 let homeN=0,at=0;
 /* ---------- steder, mængder og ruter ---------- */
 const CAR=10,BUD=20;
-const PL={v:{n:'Garagen',c:'#c9a0b4'},x:{n:'Vitos blok',c:'#c9a0b4'},
-g:{n:'Grow house',c:'#7ed957',cap:60,rate:8,ud:5,cost:[900,2200,4500],d:'Her gror Madame Green.'},
-d:{n:'Tørreskur',c:'#ffb35c',cap:60,rate:9,ud:3,cost:[600,1600,3200],d:'Friske planter skal tørre, før de kan sælges.'},
-l:{n:'Lager',c:'#8fd3ff',cap:200,ud:4,cost:[1500,4000],d:'Samler tørrede varer, så blokkene aldrig løber tør.'},
-b:{n:'Blok',c:'#ff7a4d',cap:40,rate:4,ud:0,cost:[0,1200,2500,5000,9000],d:'Her bliver varerne solgt.'}};
+const PL={v:{n:'Garagen',c:'#8c9096'},x:{n:'Vitos blok',c:'#8c9096'},
+g:{n:'Grow house',c:'#7f9c63',cap:60,rate:8,ud:5,cost:[900,2200,4500],d:'Madame Green under lamper døgnet rundt. Naboerne spørger til lugten.'},
+d:{n:'Tørreskur',c:'#a8824e',cap:60,rate:9,ud:3,cost:[600,1600,3200],d:'Planterne hænger mørkt, til de kan sælges.'},
+l:{n:'Lager',c:'#6f8794',cap:200,ud:4,cost:[1500,4000],d:'Alt samlet ét sted. Det er smart, til politiet finder det.'},
+b:{n:'Blok',c:'#a8443c',cap:40,rate:4,ud:0,cost:[0,1200,2500,5000,9000],d:'Dine folk står her hele natten.'}};
 const P=id=>S.places.find(p=>p.id==id),of=t=>S.places.filter(p=>p.t==t),cap=p=>PL[p.t].cap*p.lv,out=p=>p.t=='v'?999:p.t=='x'?0:Math.floor(p.a+1e-6),room=p=>p.t=='x'?99:p.t=='d'?Math.floor(cap(p)-p.i):p.t=='l'||p.t=='b'?Math.floor(cap(p)-p.a+1e-6):0;
 const name=p=>PL[p.t].n+(PL[p.t].cap&&of(p.t).length>1?' '+(of(p.t).indexOf(p)+1):'');
 const LINK={v:['l','b'],g:['d'],d:['l','b'],l:['b']};
 const buy=()=>S.vito=='betalt'?6:8,sell=()=>S.vito=='taget'?17:14;
 function addP(t,n){const p={id:S.id++,t,n,ll:ll(G.n[n].x,G.n[n].y),a:0,i:0,lv:1};S.places.push(p);return p}
 const links=()=>S.places.flatMap(f=>S.places.filter(t=>(LINK[f.t]||[]).includes(t.t)).map(t=>[f,t]));
-const ICON={v:'<path d="M4 34V14l16-9 16 9v20z"/><path d="M10 20h20v14H10z" fill="#25091d"/>',x:'<path d="M6 34V6h28v28z"/><path d="M11 11h6v6h-6zM23 11h6v6h-6zM11 21h6v6h-6zM23 21h6v6h-6z" fill="#25091d"/>',
-g:'<path d="M3 34V17L20 5l17 12v17z"/><path d="M20 31V18M20 25q-8 0-9-8 8 0 9 8zM20 22q8 0 9-8-8 0-9 8z" fill="#174a1c" stroke="#174a1c" stroke-width="2"/>',d:'<path d="M4 34V15h32v19z"/><path d="M1 16L20 5l19 11z" fill="#7a3a14"/><path d="M11 19v11M17 19v11M23 19v11M29 19v11" stroke="#7a3a14" stroke-width="3"/>',l:'<path d="M2 34V13l18-7 18 7v21z"/><path d="M8 22h10v12H8zM22 22h10v12H22z" fill="#1d4a66"/>',b:'<path d="M6 35V5h28v30z"/><path d="M11 10h5v5h-5zM24 10h5v5h-5zM11 19h5v5h-5zM24 19h5v5h-5z" fill="#fff0a8"/><path d="M17 27h7v8h-7z" fill="#25091d"/>'};
+const ICON={v:'<path d="M4 34V14l16-9 16 9v20z"/><path d="M10 20h20v14H10z" fill="#0c0d0f"/>',x:'<path d="M6 34V6h28v28z"/><path d="M11 11h6v6h-6zM23 11h6v6h-6zM11 21h6v6h-6zM23 21h6v6h-6z" fill="#0c0d0f"/>',
+g:'<path d="M3 34V17L20 5l17 12v17z"/><path d="M20 31V18M20 25q-8 0-9-8 8 0 9 8zM20 22q8 0 9-8-8 0-9 8z" fill="#0c0d0f" stroke="#0c0d0f" stroke-width="2"/>',d:'<path d="M4 34V15h32v19z"/><path d="M1 16L20 5l19 11z" fill="#0c0d0f"/><path d="M11 19v11M17 19v11M23 19v11M29 19v11" stroke="#0c0d0f" stroke-width="3"/>',l:'<path d="M2 34V13l18-7 18 7v21z"/><path d="M8 22h10v12H8zM22 22h10v12H22z" fill="#0c0d0f"/>',b:'<path d="M6 35V5h28v30z"/><path d="M11 10h5v5h-5zM24 10h5v5h-5zM11 19h5v5h-5zM24 19h5v5h-5z" fill="#d8b45a"/><path d="M17 27h7v8h-7z" fill="#0c0d0f"/>'};
 const pic=(t,z=38)=>`<svg viewBox="0 0 40 38" width="${z}" height="${z}" fill="${PL[t].c}" stroke="#25091d" stroke-width="1.5" stroke-linejoin="round">${ICON[t]}</svg>`;
 let pm=new Map(),units=[],placing=false,wl=0,slow=0;
 function stopAll(){pm.forEach(m=>m.m.remove());pm.clear();units.forEach(u=>u.m.remove());units=[];setD('own',[])}
 function startAll(){stopAll();S.places.forEach(pinP);S.routes.forEach(unit);lines()}
 function pinP(p){const e=el(pic(p.t)+'<b></b>','pl');e.onclick=()=>{if(!run||run.over)place(p)};const m=mark(e,p.ll);pm.set(p.id,{m,b:e.querySelector('b')});label(p)}
-function label(p){const o=pm.get(p.id);if(!o)return;const t=p.t=='v'||p.t=='x'?PL[p.t].n:out(p)+'/'+cap(p);if(o.t!=t){o.t=t;o.b.textContent=t}o.b.style.color=PL[p.t].cap&&p.t=='b'&&p.a<1?'#ff9b7a':''}
+function label(p){const o=pm.get(p.id);if(!o)return;const t=p.t=='v'||p.t=='x'?PL[p.t].n:out(p)+'/'+cap(p);if(o.t!=t){o.t=t;o.b.textContent=t}o.b.style.color=PL[p.t].cap&&p.t=='b'&&p.a<1?'#e0564b':''}
 function path(a,b){const d=dijkstra(b),p=[a];let u=a,g=0;while(u!=b&&g++<4000){let v=-1,bd=1e12;for(const w of G.n[u].e){const q=(d.get(w)??1e12)+D(G.n[u],G.n[w]);if(q<bd){bd=q;v=w}}if(v<0)break;u=v;p.push(u)}return p}
 function lines(){setD('own',units.map(u=>line(u.p.map(i=>ll(G.n[i].x,G.n[i].y)))))}
 const scoot=c=>`<svg viewBox="0 0 28 50" width="100%" height="100%"><rect x="11" y="4" width="6" height="42" rx="3" fill="#12040e"/><rect x="5" y="11" width="18" height="4" rx="2" fill="#ffeed6"/><circle cx="14" cy="22" r="7" fill="#25091d"/><rect x="5" y="28" width="18" height="15" rx="3" fill="${c}" stroke="#25091d" stroke-width="2"/></svg>`;
@@ -206,7 +215,7 @@ setInterval(()=>{if(G&&pm.size)save()},8000);addEventListener('pagehide',()=>{if
 /* ---------- mål og rang ---------- */
 const RANK=['Løber','Gadesælger','Hjørneboss'];
 const GOAL=[['Køb varer i garagen, og kør dem til din blok',()=>[S.moved,1],50],['Stil dig selv på blokken, og sælg til 3 kunder',()=>[S.hand,3],100],['Byg et grow house, så du selv kan gro',()=>[of('g').length,1],100],['Byg et tørreskur til planterne',()=>[of('d').length,1],100],['Sæt et bud på en rute',()=>[S.routes.length,1],150],['Byg et lager',()=>[of('l').length,1],250],['Få 3 blokke',()=>[of('b').length,3],500],['Sælg 5.000 pakker i alt',()=>[Math.floor(S.sold),5000],2500]];
-function goals(){while(S.goal<GOAL.length){const[x,m]=GOAL[S.goal][1]();if(x<m)break;const g=GOAL[S.goal];S.cash+=g[2];S.goal++;coin();setTimeout(()=>pop('Mål nået! +'+kr(g[2])),900);if(S.goal==GOAL.length){S.rank=2;setTimeout(()=>pop('Du er Hjørneboss!'),2600)}save()}}
+function goals(){while(S.goal<GOAL.length){const[x,m]=GOAL[S.goal][1]();if(x<m)break;const g=GOAL[S.goal];S.cash+=g[2];S.goal++;coin();setTimeout(()=>pop('Klaret. +'+kr(g[2])),900);if(S.goal==GOAL.length){S.rank=2;setTimeout(()=>pop('Du er Hjørneboss!'),2600)}save()}}
 function goalCard(){if(S.goal>=GOAL.length)return`<div class="firm"><b>Hjørneboss</b><p class="fine">Næste rang er Kvartersboss med køkken, laboratorium, chem supplier og hvidvask. Den bygger vi som det næste.</p></div>`;const g=GOAL[S.goal],[x,m]=g[1]();return`<div class="firm"><div class="row"><span class="fine">${RANK[S.rank]}, trin ${S.goal+1} af ${GOAL.length}</span><span class="fine">${m>1?Math.min(x,m).toLocaleString('da-DK')+' af '+m.toLocaleString('da-DK'):''}</span></div><b>${g[0]}</b>${m>1?`<div class="bar" style="flex:none"><i style="width:${x/m*100}%;background:var(--gold)"></i></div>`:''}</div>`}
 
 /* ---------- kortets menuer ---------- */
@@ -225,26 +234,26 @@ const bar=(t,v,m)=>`<div class="goal"><div class="row"><span>${t}</span><b>${Mat
 show(`<div class="row" style="align-items:center;justify-content:flex-start">${pic(p.t,46)}<div><h2>${name(p)}</h2><p class="fine">Størrelse ${p.lv} af 3</p></div></div><p>${q.d}</p>${p.t=='d'?bar('Tørrer',p.i,cap(p))+bar('Klar',p.a,cap(p)):bar(p.t=='g'?'Friske planter':'Pakker',p.a,cap(p))}
 <p class="fine">${p.t=='g'?`Gror ${q.rate*p.lv} i minuttet. `:p.t=='d'?`Tørrer ${q.rate*p.lv} i minuttet. `:p.t=='b'?`Sælger ${q.rate*p.lv} i minuttet for ${kr(sell())} stykket. `:''}${q.ud?`Koster ${kr(q.ud*p.lv)}/min.`:''}</p>
 ${p.t=='b'?`<button data-a="s" ${out(p)?'':'disabled'}>Sælg selv<small>${out(p)?'Op til dobbelt pris, hvis du aflæser kunden':'Blokken er tom'}</small></button>`:''}${up?`<button data-a="u" class="b" ${S.cash<up?'disabled':''}>Udvid for ${kr(up)}<small>Mere plads${q.rate?' og højere fart':''}</small></button>`:''}<button data-a="g" class="c">Tilbage</button>`,
-{g:hub,s(){at==p.n?stand(p,3):drive(p.n,{label:'Til blokken',done:()=>stand(p,3)})},u(){S.cash-=up;p.lv++;save();coin();label(p);place(p);pop('Udvidet!')}})}
-function buildMenu(){const ac={g:hub};const it=['g','d','l','b'].map(t=>{const n=of(t).length,c=PL[t].cost[n],lock=t=='d'&&!of('g').length?'Byg et grow house først':t=='l'&&!of('d').length?'Byg et tørreskur først':'';ac[t]=()=>build(t);return c==null?'':`<button data-a="${t}" class="c shop" ${S.cash<c||lock?'disabled':''}>${pic(t,40)}<span>${PL[t].n}<small>${lock||PL[t].d}</small></span><b>${kr(c)}</b></button>`}).join('');
-show(`<h2>Byg</h2>${it}<p class="fine">Køkken, laboratorium og chem supplier åbner, når du bliver Kvartersboss.</p><button data-a="g" class="l">Tilbage</button><button data-a="q" class="l">Start forfra et nyt sted</button>`,ac);let sure=0;ac.q=null;panel.querySelector('[data-a=q]').onclick=e=>{if(!sure++)e.target.textContent='Tryk igen for at slette alt';else{S={...FRESH,places:[],routes:[]};chooser()}}}
-function build(t){clear();placing=true;setInter(true);const c=PL[t].cost[of(t).length]||0;$('pin').removeAttribute('hidden');show(`<h2>Hvor skal ${t=='b'?'din blok':t=='d'?'dit tørreskur':t=='l'?'dit lager':'dit grow house'} ligge?</h2><p>Flyt kortet under nålen. Korte afstande giver hurtige leveringer.</p><button data-a="y">Byg her${c?' for '+kr(c):', gratis'}</button>${of('b').length?'<button data-a="g" class="l">Fortryd</button>':''}`,
-{g:hub,y(){const m=map.getCenter(),q=xy([m.lng,m.lat]),n=nearest(q,400);if(n<0||D(G.n[n],G.n[homeN])>1900)return pop('For langt væk fra dit kvarter');if(S.places.some(p=>D(G.n[p.n],G.n[n])<45))return pop('Der ligger allerede noget her');S.cash-=c;const p=addP(t,n);if(S.rank<1&&t=='b')S.rank=1;pinP(p);save();coin();placing=false;hub();pop(PL[t].n+' er klar')}});
+{g:hub,s(){at==p.n?stand(p,3):drive(p.n,{label:'Til blokken',done:()=>stand(p,3)})},u(){if(!pay(up))return;p.lv++;save();coin();label(p);place(p);pop('Udvidet!')}})}
+function buildMenu(){const ac={z:hub};const it=['g','d','l','b'].map(t=>{const n=of(t).length,c=PL[t].cost[n],lock=t=='d'&&!of('g').length?'Byg et grow house først':t=='l'&&!of('d').length?'Byg et tørreskur først':'';ac[t]=()=>build(t);return c==null?'':`<button data-a="${t}" class="c shop" ${S.cash<c||lock?'disabled':''}>${pic(t,40)}<span>${PL[t].n}<small>${lock||PL[t].d}</small></span><b>${kr(c)}</b></button>`}).join('');
+show(`<h2>Byg</h2>${it}<p class="fine">Køkken, laboratorium og chem supplier åbner, når du bliver Kvartersboss.</p><button data-a="z" class="l">Tilbage</button><button data-a="q" class="l">Start forfra et nyt sted</button>`,ac);let sure=0;ac.q=null;panel.querySelector('[data-a=q]').onclick=e=>{if(!sure++)e.target.textContent='Tryk igen for at slette alt';else{S={...FRESH,places:[],routes:[]};chooser()}}}
+function build(t){clear();placing=true;setInter(true);const c=PL[t].cost[of(t).length];if(c==null)return hub();$('pin').removeAttribute('hidden');show(`<h2>Hvor skal ${t=='b'?'din blok':t=='d'?'dit tørreskur':t=='l'?'dit lager':'dit grow house'} ligge?</h2><p>Flyt kortet under nålen. Korte afstande giver hurtige leveringer.</p><button data-a="y">Byg her${c?' for '+kr(c):', gratis'}</button>${of('b').length?'<button data-a="g" class="l">Fortryd</button>':''}`,
+{g:hub,y(){const m=map.getCenter(),q=xy([m.lng,m.lat]),n=nearest(q,400);if(n<0||D(G.n[n],G.n[homeN])>1900)return pop('For langt væk fra dit kvarter');if(S.places.some(p=>D(G.n[p.n],G.n[n])<45))return pop('Der ligger allerede noget her');if(!pay(c))return;const p=addP(t,n);if(S.rank<1&&t=='b')S.rank=1;pinP(p);save();coin();placing=false;hub();pop(PL[t].n+' er din')}});
 offsetPin();map.easeTo({center:S.pos,zoom:15.6,pitch:0,bearing:0,duration:600})}
 function budMenu(){const ac={g:hub},c=400+S.routes.length*300,fr=links().filter(([f,t])=>!S.routes.some(q=>q.f==f.id&&q.t==t.id)&&!(t.t=='l'&&f.t=='v')).sort((a,b)=>(a[0].t=='v')-(b[0].t=='v')).slice(0,4);
-S.routes.forEach((q,i)=>ac['x'+i]=()=>{const u=units.find(u=>u.q==q);u?.m.remove();units=units.filter(v=>v!=u);if(q.c){put(P(q.t),q.c)}S.routes.splice(i,1);lines();save();budMenu()});fr.forEach(([f,t],i)=>ac['n'+i]=()=>{S.cash-=c;const q={f:f.id,t:t.id,c:0};S.routes.push(q);unit(q);lines();save();coin();goals();budMenu();pop('Nyt bud på ruten')});
+S.routes.forEach((q,i)=>ac['x'+i]=()=>{const u=units.find(u=>u.q==q);u?.m.remove();units=units.filter(v=>v!=u);if(q.c){put(P(q.t),q.c)}S.routes.splice(i,1);lines();save();budMenu()});fr.forEach(([f,t],i)=>ac['n'+i]=()=>{if(!pay(c))return;const q={f:f.id,t:t.id,c:0};S.routes.push(q);unit(q);lines();save();coin();goals();budMenu();pop('Nyt bud på ruten')});
 show(`<h2>Bude og ruter</h2><p class="fine">Et bud har ${BUD} med ad gangen, kører selv frem og tilbage og koster $5/min.</p>${S.routes.map((q,i)=>`<div class="firm row" style="display:flex;align-items:center"><span>${name(P(q.f))} → ${name(P(q.t))}</span><button data-a="x${i}" class="c" style="width:auto;min-height:44px;margin:0;font-size:15px">Fjern</button></div>`).join('')}${fr.map(([f,t],i)=>`<button data-a="n${i}" ${S.cash<c?'disabled':''}>${name(f)} → ${name(t)}<small>Ansæt et bud for ${kr(c)}${f.t=='v'?`. Køber ind for ${kr(buy())} stykket, så du tjener mindre`:''}</small></button>`).join('')}<button data-a="g" class="l">Tilbage</button>`,ac)}
-function raid(){const m=Math.round(S.cash*.25),p=S.places.filter(p=>PL[p.t].cap).sort((a,b)=>b.a-a.a)[0],k=p?Math.floor(p.a/2):0;S.cash-=m;if(p)p.a-=k;S.heat=30;save();bad();show(`<h2>Razzia</h2><p>Politiet tog ${kr(m)}${k?` og ${k} fra ${name(p).toLowerCase()}`:''}.</p><button data-a="g">Rejs dig igen</button>`,{g:hub})}
+function raid(){const m=Math.round(S.cash*.25),p=S.places.filter(p=>PL[p.t].cap).sort((a,b)=>b.a-a.a)[0],k=p?Math.floor(p.a/2):0;S.cash-=m;if(p)p.a-=k;S.heat=30;save();bad();show(`<h2>Razzia</h2><p>Politiet tog ${kr(m)}${k?` og ${k} fra ${name(p).toLowerCase()}`:''}.</p><button data-a="g">Start igen</button>`,{g:hub})}
 
 /* ---------- Vito ---------- */
-const VITO={skin:'#e8b088',coat:'#7a1f2b',hat:'#3b0f18',hair:'#5a5058'};
+const VITO={skin:'#b98e6e',coat:'#211a18',hat:'#15171a',hair:'#4a4644',cig:1,scar:1};
 const vsay=(t,h)=>`<div class="who">${face(VITO)}<p id="say">${t}</p></div>${h}`;
-function job0(){const f=of('v')[0],t=of('x')[0];overview();if(S.trips>=2)return choice();show(vsay(S.trips?'Én tur mere. Så snakker vi om fremtiden.':'Du ligner en, der kan køre bil. Hent 10 pakker i min garage, og kør dem til min blok.',`<button data-a="g">${S.trips?'Kør igen':'Kør for Vito'}</button>`),{g:()=>go(f,t)});overview()}
-function paid(k){const m=S.trips==1?k*6:10;S.cash+=m;save();show(vsay(S.trips==1?'Ikke dårligt, knægt. Her er din del.':'Der var udgifter denne gang. Du forstår det nok.',`<h2>Du får ${kr(m)}</h2><button data-a="g">${S.trips==1?'Tag pengene':'Kig ham i øjnene'}</button>`),{g:hub})}
-function choice(){show(vsay('Er der noget, du vil sige til mig?',`<h2>Vito snyder dig</h2><button data-a="p" class="c">Betal, og gå i fred<small>Varerne i garagen bliver billigere</small></button><button data-a="r">Stik af med hans varer<small>$150 med det samme, og en vred Vito</small></button><button data-a="t" class="b">Tag hans blok<small>Folk betaler mere, men politiet kender dig</small></button>`),
-{p(){S.vito='betalt';ok('Det vidner om stil.')},r(){S.vito='stukket';S.cash+=150;ok('Du kan løbe, men byen er lille!')},t(){S.vito='taget';S.heat+=25;const x=of('x')[0];x.t='b';x.a=5;S.rank=1;const o=pm.get(x.id);o.m.remove();pinP(x);ok('Det her glemmer jeg aldrig.')}});function ok(t){save();$('say').textContent=t;panel.querySelectorAll('button').forEach(b=>b.disabled=true);pop('Du er din egen boss');setTimeout(hub,1500)}}
-const EV=[['Mine folk mangler varer. Lån mig 200, så husker jeg det.','Lån ham pengene','Sig nej'],['Nogen spurgte efter dig ved garagen. Jeg sagde ingenting. Endnu.','Betal for tavsheden','Lad ham true'],['Jeg hører, at du gror selv nu. Skål for gamle dage?','Drik en øl med ham','Du har travlt']];
-function event(){if(S.trips<6||S.trips%9||S.evn==S.trips)return null;S.evn=S.trips;const e=EV[Math.floor(S.trips/9)%3],a=Math.min(200,Math.floor(S.cash));return()=>show(vsay(e[0],`<button data-a="y">${e[1]}<small>Koster ${kr(a)}</small></button><button data-a="n" class="b">${e[2]}</button>`),{y(){S.cash-=a;S.mood++;if(S.mood>=2){S.mood=0;S.cash+=900;pop('Vito betaler tilbage: +$900')}else pop('Det husker Vito');save();hub()},n(){S.mood--;if(S.mood<=-2){S.mood=0;S.heat=Math.min(95,S.heat+35);pop('Vito har tippet politiet','#ff7a4d')}else pop('Det husker Vito');save();hub()}})}
+function job0(){const f=of('v')[0],t=of('x')[0];overview();if(S.trips>=2)return choice();show(vsay(S.trips?'En tur mere i nat. Og hold øje med spejlet.':'Ti pakker i garagen. De skal ligge på min blok, før nogen ser dig. Mister du dem, skylder du mig.',`<button data-a="g">${S.trips?'Kør igen':'Kør for Vito'}</button>`),{g:()=>go(f,t)});overview()}
+function paid(k){const m=S.trips==1?k*6:10;S.cash+=m;save();show(vsay(S.trips==1?'Du kom tilbage. Det gør de ikke alle sammen.':'Ti dollars. Der var udgifter. Er det et problem?',`<h2>Du får ${kr(m)}</h2><button data-a="g">${S.trips==1?'Tag pengene':'Bliv stående'}</button>`),{g:hub})}
+function choice(){show(vsay('Tænk dig godt om, før du åbner munden.',`<h2>Vito snyder dig</h2><button data-a="p" class="c">Slug det, og gå<small>Varerne i garagen bliver billigere</small></button><button data-a="r">Stik af med hans varer<small>$150 med det samme, og en vred Vito</small></button><button data-a="t" class="b">Tag blokken med magt<small>Folk frygter dig og betaler mere, men politiet kender dit navn</small></button>`),
+{p(){S.vito='betalt';ok('Klogt. De fleste i din alder ender i havnen.')},r(){S.vito='stukket';S.cash+=150;ok('Byen er lille. Jeg finder dig.')},t(){S.vito='taget';S.heat+=25;const x=of('x')[0];x.t='b';x.a=5;S.rank=1;const o=pm.get(x.id);o.m.remove();pinP(x);ok('Du sover aldrig trygt igen.')}});function ok(t){save();$('say').textContent=t;panel.querySelectorAll('button').forEach(b=>b.disabled=true);pop('Ingen ejer dig nu');setTimeout(hub,1500)}}
+const EV=[['Jeg mangler 200 til en begravelse. Spørg ikke hvis.','Lån ham pengene','Sig nej'],['To betjente viste mig dit billede. Jeg sagde ingenting. Endnu.','Betal for tavsheden','Lad ham true'],['Du gror selv nu. Sæt dig. Vi skal tale om, hvem der ejer hvad.','Sæt dig, og giv en flaske','Bliv stående, og gå']];
+function event(){if(S.trips<6||S.trips%9||S.evn==S.trips)return null;S.evn=S.trips;const e=EV[Math.floor(S.trips/9)%3],a=Math.min(200,Math.floor(S.cash));return()=>show(vsay(e[0],`<button data-a="y">${e[1]}<small>Koster ${kr(a)}</small></button><button data-a="n" class="b">${e[2]}</button>`),{y(){S.cash-=a;S.mood++;if(S.mood>=2){S.mood=0;S.cash+=900;pop('Vito betaler tilbage: +$900')}else pop('Det husker Vito');save();hub()},n(){S.mood--;if(S.mood<=-2){S.mood=0;S.heat=Math.min(95,S.heat+35);pop('Vito har tippet politiet','#e0564b')}else pop('Det husker Vito');save();hub()}})}
 
 /* ---------- kørsel ---------- */
 const ang=(a,b)=>Math.atan2(b.y-a.y,b.x-a.x),rel=(a,b)=>{let d=a-b;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;return d};
@@ -260,7 +269,7 @@ const g=n[goal];mk.push(mark(el(o.label,'tag'),ll(g.x,g.y)));
 const me=run={a:at,b,d:0,t:0,par:(dist.get(at)||0)/V()*1.3+4,turn:0,dist,goal,cust,gas:0,cool:0,safe:4,x:n[at].x,y:n[at].y,br:ang(n[at],n[b])*180/Math.PI+90,hd:0,over:false};
 const zoom=Math.log2(78271.517*Math.cos(S.home[1]*Math.PI/180)/MPP),z=2*85/MPP;me.zoom=zoom;
 const far=[...dist.keys()].filter(i=>{const q=D(n[i],n[at]);return q>260&&q<1100}),num=!S.trips?0:Math.min(5,1+Math.floor(S.heat/30)+(S.trips>4?1:0)+(S.vito=='stukket'?1:0));
-const D0=dist.get(at)||0,way=far.filter(i=>dist.get(i)<D0-230&&D(n[i],n[at])+dist.get(i)<D0*1.12);for(let i=0;i<num&&far.length;i++){const s=pick(!i&&way.length?way:far),e=el(`<div class="z" style="width:${z}px;height:${z}px"></div>${top('#2f55b0',1)}`,'cop');cops.push({a:s,b:pick(n[s].e),d:0,hunt:0,rest:0,stun:0,x:n[s].x,y:n[s].y,m:mark(e,ll(n[s].x,n[s].y),true),e})}
+const D0=dist.get(at)||0,way=far.filter(i=>dist.get(i)<D0-230&&D(n[i],n[at])+dist.get(i)<D0*1.12);for(let i=0;i<num&&far.length;i++){const s=pick(!i&&way.length?way:far),e=el(`<div class="z" style="width:${z}px;height:${z}px"></div>${top('#1b2430',1)}`,'cop');cops.push({a:s,b:pick(n[s].e),d:0,hunt:0,rest:0,stun:0,x:n[s].x,y:n[s].y,m:mark(e,ll(n[s].x,n[s].y),true),e})}
 map.setPadding({top:0,bottom:0,left:0,right:0});route();let last=0,acc=0;hud();
 const frame=t=>{if(run!=me||me.over)return;const dt=Math.min(.05,last?(t-last)/1000:0);last=t;step(dt);if(me.over)return;
 let want=me.hd*180/Math.PI+90,dl=((want-me.br+540)%360+360)%360-180;me.br+=dl*Math.min(1,dt*6);
@@ -279,11 +288,11 @@ move(m,v,(a,b)=>{const[c,u]=nextN(a,b,m.turn);if(u){m.turn=0;$('tip').textConten
 if(done){m.over=true;at=m.goal;$('drive').hidden=$('ctl').hidden=true;document.body.classList.remove('driving');$('alarm').classList.remove('on');return m.cust.done(m.t<=m.par)}
 if(turned)route();let hunted=false;
 for(const c of cops){c.stun-=dt;c.rest-=dt;const d=D(c,m);
-if(c.hunt>0){c.hunt-=dt;if(d>240||c.hunt<=0){c.hunt=0;c.rest=7;S.heat+=2;pop('Du rystede dem af','#1fd0b5')}}else if(d<85&&c.rest<=0&&m.safe<=0){c.hunt=8;S.heat+=4;hud();pop('Politi! Drej af!','#ff9b7a');beep(700,.5,'square',.05,450)}
+if(c.hunt>0){c.hunt-=dt;if(d>240||c.hunt<=0){c.hunt=0;c.rest=7;S.heat+=2;pop('Du rystede dem af','#8fb072')}}else if(d<85&&c.rest<=0&&m.safe<=0){c.hunt=8;S.heat+=4;hud();pop('Politi! Drej af!','#e0564b');beep(700,.5,'square',.05,450)}
 if(c.hunt>0)hunted=true;
 if(c.stun<=0){let reach=null;move(c,(c.hunt>0?V()*1.13:11)*dt,(a,b)=>{const o=n[b].e,h=ang(n[a],n[b]);let w;if(c.hunt>0){if(!reach)reach=dijkstra(m.b,700);w=b==m.b?m.a:o.reduce((p,q)=>(reach.get(q)??1e9)+D(n[b],n[q])<(reach.get(p)??1e9)+D(n[b],n[p])?q:p)}else{const f=o.filter(x=>x!=a);w=f.length?pick(f):a}
 if(c.hunt>0&&Math.abs(rel(ang(n[b],n[w]),h))>.7)c.stun=.6;return w})}
-if(c.hunt>0&&D(c,m)<12){c.hunt=0;c.rest=12;m.safe=5;bad();S.heat+=12;if(S.bag){const k=Math.min(4,S.bag.n);S.bag.n-=k;pop('Taget! De tog '+k,'#ff7a4d')}else{const q=Math.round(S.cash*.1);S.cash-=q;pop('Taget! Bøde '+kr(q),'#ff7a4d')}hud();
+if(c.hunt>0&&D(c,m)<12){c.hunt=0;c.rest=12;m.safe=5;bad();S.heat+=12;if(S.bag){const k=Math.min(4,S.bag.n);S.bag.n-=k;pop('Taget! De tog '+k,'#e0564b')}else{const q=Math.round(S.cash*.1);S.cash-=q;pop('Taget! Bøde '+kr(q),'#e0564b')}hud();
 if(S.bag&&S.bag.n<1){S.bag=null;m.over=true;at=D(m,n[m.a])<D(m,n[m.b])?m.a:m.b;return setTimeout(hub,1200)}}}
 $('alarm').classList.toggle('on',hunted)}
 function steer(d){if(!run||run.over)return;run.turn=run.turn==-d?0:d;$('tip').textContent=run.turn?(d<0?'Drejer til venstre':'Drejer til højre'):'Kører ligeud';beep(d<0?300:360,.05);ahead()}
@@ -293,13 +302,25 @@ $('uturn').onclick=uturn;$('gas').onclick=()=>{if(run&&run.cool<=0){run.gas=2.2;
 addEventListener('keydown',e=>{if($('drive').hidden)return;if(e.key=='ArrowLeft')steer(-1);if(e.key=='ArrowRight')steer(1);if(e.key=='ArrowDown')uturn();if(e.key=='ArrowUp')$('gas').click()});
 
 /* ---------- salg ---------- */
-function face(p){const h=p.hair;return `<svg viewBox="30 30 120 120"><path d="M8 290Q8 172 66 158h48q58 14 58 132z" fill="${p.coat}" transform="translate(0 -18)"/><path d="M74 118h32v34q-16 14-32 0z" fill="${p.skin}"/>${p.long?`<path d="M46 95Q44 40 90 40t44 55l6 66H40z" fill="${h}"/><path d="M74 118h32v34q-16 14-32 0z" fill="${p.skin}"/>`:''}<circle cx="54" cy="101" r="8" fill="${p.skin}"/><circle cx="126" cy="101" r="8" fill="${p.skin}"/><path d="M54 88q0-38 36-38t36 38v14q0 34-36 36-36-2-36-36z" fill="${p.skin}"/><path d="M52 92q-4-50 38-50t38 50q-8-24-22-26-28 6-40-2-10 6-14 28z" fill="${h}"/>${p.hat?`<path d="M38 68q52-16 104 0l-4 10q-48-14-96 0z" fill="${p.hat}"/><path d="M56 66q-2-34 18-32 16 6 32 0 20-2 18 32-34-8-68 0z" fill="${p.hat}"/>`:''}${p.glasses?'<path d="M62 90h24v10q-12 12-24 0zM94 90h24v10q-12 12-24 0zM86 93h8" fill="#1a0615" stroke="#1a0615" stroke-width="3"/>':`<path d="M65 86q9-6 18-1M97 85q9-5 18 1" stroke="${h}" stroke-width="4" fill="none"/><circle cx="75" cy="97" r="5" fill="#25091d"/><circle cx="105" cy="97" r="5" fill="#25091d"/>`}<path d="${p.sad?'M78 125q12-8 24 0':'M77 120q13 10 27-1'}" stroke="#6d1a2e" stroke-width="4" fill="none" stroke-linecap="round"/>${p.sweat?'<path d="M60 72q-6 9 0 12 6-3 0-12zM122 68q-6 9 0 12 6-3 0-12z" fill="#8fe7ff"/>':''}${p.wire?'<circle cx="127" cy="101" r="5" fill="#fff"/><path d="M129 106q9 5 2 10t2 10-1 10 2 11" fill="none" stroke="#fff" stroke-width="3"/>':''}</svg>`}
-const T={rig:{q:['Penge er ikke problemet. Tid er.','Jeg har en fest om en time. Skynd dig.'],ok:.9,l:{glasses:1}},nervos:{q:['Er vi alene? Bare tag pengene.','Hurtigt, inden nogen ser mig.'],ok:.75,l:{sweat:1}},sparsom:{q:['Det er alt, jeg har på mig.','Jeg kender en, der er billigere.'],ok:.12,l:{sad:1}},stam:{q:['Du plejer at være fair. Ikke?','Godt at se dig igen.'],ok:.45,l:{hat:'#2f4858'}},stikker:{q:['Goddag, borger. Jeg køber gerne varer.','Hvem arbejder du for? Bare nysgerrig.'],ok:0,l:{wire:1}}};
+function face(p){const h=p.hair,H='M38 44Q37 19 60 19Q83 19 82 44L80 62Q77 76 67 83Q60 87 53 83Q43 76 40 62Z';return `<svg viewBox="0 0 120 120"><defs><radialGradient id="lg" cx=".88" cy=".3" r=".9"><stop stop-color="${p.wire?'#33475c':'#5a4120'}"/><stop offset=".55" stop-color="#17181a"/><stop offset="1" stop-color="#08090a"/></radialGradient></defs><path d="M0 0h120v120H0z" fill="url(#lg)"/>
+${p.long?`<path d="M34 46Q34 13 60 13t26 33l5 48H29z" fill="${h}"/>`:''}<path d="M2 120Q6 95 42 88l18 6 18-6q36 7 40 32z" fill="${p.coat}"/><path d="M48 68h24v21L60 98 48 89z" fill="${p.skin}"/><path d="M48 74q12 14 24 4v9q-12 9-24 2z" opacity=".5"/><path d="M42 88l18 14 18-14 5 4-17 28H54L37 92z" fill="#0b0c0d"/>
+<path d="M37 46q-5-1-4 6t6 9zM83 46q5-1 4 6t-6 9z" fill="${p.skin}"/><path d="${H}" fill="${p.skin}"/>
+<path d="M40 60Q46 66 60 66t20-6Q77 76 67 83q-7 4-14 0-10-7-13-23z" opacity="${p.long?0:.28}"/>
+<path d="M43 47q8-5 15-1l-1 4q-7-3-13 1zM77 47q-8-5-15-1l1 4q7-3 13 1z" fill="#0d0a09"/><path d="M45 52q6-3 11 0-5 3-11 0zM64 52q6-3 11 0-6 3-11 0z" fill="#d9d2c4"/><circle cx="51.5" cy="52" r="1.7"/><circle cx="69.5" cy="52" r="1.7"/><path d="M45 56q6 3 11 0M64 56q6 3 11 0" fill="none" stroke="#000" stroke-opacity=".35"/>
+<path d="M61 48l3 15-7 2" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="1.6"/><path d="${p.sad?'M52 75q8-4 16 0':'M52 73q8 2 17-1'}" fill="none" stroke="#2a0f0d" stroke-width="2.4"/>
+<path d="M60 19Q37 19 38 44l2 18q3 14 13 21l7 2-2-22 3-13-3-14z" opacity=".62"/>
+<path d="M37 46Q34 14 60 14t23 32q-3-13-9-17-13 5-27 0-7 5-10 17z" fill="${h}"/>
+${p.hood?`<path d="M26 96Q18 8 60 6t34 90l-14-6Q92 24 60 20T40 90z" fill="${p.coat}"/><path d="M39 40q21-13 42 0v8q-21-10-42 0z" opacity=".55"/>`:''}
+${p.hat?`<path d="M22 37q38-12 76 0 3 6-3 7-35-9-70 0-6-1-3-7z" fill="${p.hat}"/><path d="M37 33q0-25 15-25 8 4 16 0 15 0 15 25-23-6-46 0z" fill="${p.hat}"/><path d="M37 33q23-6 46 0v-6q-23-6-46 0z" fill="#000" opacity=".6"/><path d="M38 42q22-7 44 0v8q-22-7-44 0z" opacity=".5"/>`:''}
+${p.glasses?'<path d="M42 48h17l-2 9q-8 4-13-1zM78 48H61l2 9q8 4 13-1z" fill="#050607"/><path d="M66 50l7 5" stroke="#fff" stroke-opacity=".4"/>':''}${p.sweat?'<path d="M76 36l1 5M79 60l-1 5M70 32v4" stroke="#fff" stroke-opacity=".6" stroke-width="1.6"/>':''}${p.scar?'<path d="M72 40l5 22" stroke="#e8b9a4" stroke-width="1.6" stroke-opacity=".8"/>':''}
+${p.cig?'<path d="M66 73l16 5" stroke="#d9d2c4" stroke-width="2.6"/><circle cx="83" cy="78.3" r="2" fill="#ff6a2a"/><path d="M84 74q6-12-1-22t3-24" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="3"/>':''}
+${p.wire?'<path d="M84 55q6 5 1 13t2 22" fill="none" stroke="#d9d2c4" stroke-width="1.8"/><circle cx="83.5" cy="54" r="2.3" fill="#d9d2c4"/>':''}</svg>`}
+const T={rig:{q:['Jeg diskuterer ikke pris. Jeg vil bare ud herfra.','Bilen holder i tomgang. Hvad skal du have?'],ok:.9,l:{glasses:1}},nervos:{q:['Tag pengene. Kig ikke på mig.','Der holder en bil derhenne. Er det dine folk?'],ok:.75,l:{sweat:1,hood:1}},sparsom:{q:['Det er alt, jeg har. Resten får du fredag.','Sidst var det noget lort. Jeg betaler ikke mere for det.'],ok:.12,l:{sad:1,hood:1}},stam:{q:['Samme som sidst. Ingen spørgsmål.','Vito plejede at give mig en ordentlig pris.'],ok:.45,l:{hat:'#1c2226',scar:1}},stikker:{q:['Er det dig, der styrer blokken nu?','Hvem får du det fra? Jeg spørger bare.'],ok:0,l:{wire:1}}};
 function stand(b,left){if(left<1||out(b)<1){goals();return hub()}overview();const ty=S.hand>2&&Math.random()<.2?'stikker':pick(['rig','nervos','sparsom','stam']),t=T[ty],n=Math.min(out(b),pick([1,2,3])),p=Math.round(n*sell()*1.4/5)*5,hi=Math.round(p*.15)*10;
-const f={skin:pick(['#f0c09a','#d9a077','#a96f4a','#7a4c33']),coat:pick(['#2b6f6a','#5b3aa0','#b8862b','#8a3d69']),hair:pick(['#1a0a10','#6b3a1e','#d9a24a','#8c3020']),long:Math.random()<.5,...t.l};
+const f={skin:pick(['#c9a184','#b08562','#86583c','#5a3a28']),coat:pick(['#1f2a30','#2a2320','#23282c','#3a1c1a']),hair:pick(['#0d0b0a','#2b1d14','#6a5334','#3a1a12']),long:Math.random()<.5,...t.l};
 show(`<div class="who">${face(f)}<p id="say">${pick(t.q)}</p></div><p>Vil have <b>${n}</b> ${n>1?'pakker':'pakke'}. ${S.hand==0?'Nogle betaler mere, andre går.':S.hand==3?'Pas på folk med ledning i øret.':''}</p><div class="two"><button data-a="s">Sælg<small>${kr(p)}</small></button><button data-a="u" class="b">Pres prisen<small>${kr(hi)} eller nul</small></button></div><button data-a="n" class="c">Send væk</button>`,
-{s:()=>deal(p,true),u:()=>deal(hi,Math.random()<t.ok),n(){if(ty=='stikker'){S.heat=Math.max(0,S.heat-10);pop('Godt set. Det var politi!','#1fd0b5')}end()}});
-function deal(v,ok){if(ty=='stikker'){S.heat+=28;b.a-=n;bad();$('say').textContent='Tak. Du er under opsyn nu.';pop('Politi i civil!','#ff7a4d')}else if(ok){S.cash+=v;b.a-=n;S.sold+=n;coin();$('say').textContent='Fornøjelse at handle.';pop('+'+kr(v))}else{bad();$('say').textContent='Glem det. Jeg går.';pop('Kunden gik','#ff9b7a')}end()}
+{s:()=>deal(p,true),u:()=>deal(hi,Math.random()<t.ok),n(){if(ty=='stikker'){S.heat=Math.max(0,S.heat-10);pop('Godt set. Det var politi!','#8fb072')}end()}});
+function deal(v,ok){if(ty=='stikker'){S.heat+=28;b.a-=n;bad();$('say').textContent='Smil til kameraet på taget.';pop('Politi i civil!','#e0564b')}else if(ok){S.cash+=v;b.a-=n;S.sold+=n;coin();$('say').textContent='Du har aldrig set mig.';pop('+'+kr(v))}else{bad();$('say').textContent='Så find en anden idiot.';pop('Kunden gik','#e0564b')}end()}
 function end(){S.hand++;b.a=Math.max(0,b.a);label(b);save();hud();panel.querySelectorAll('button').forEach(x=>x.disabled=true);setTimeout(()=>stand(b,left-1),850)}}
 
 /* ---------- start ---------- */
