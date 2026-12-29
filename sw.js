@@ -2,6 +2,11 @@
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 
+/* databasen kender kun navnet. Spillet har gemt, hvem der kaldes Donna */
+const ret = (h, d) => h
+  .replace(/^Don (.+?) (?=har |prøvede |presser |samler )/, (m, n) => (d[n] ? 'Donna ' + n + ' ' : m))
+  .replace('haft en mand ude at snage', 'haft folk ude at snage').replace('lånt dig en mand', 'lånt dig en af sine folk');
+
 async function hent() {
   const c = await caches.open('donhood-sw'), r = await c.match('./__k');
   if (!r) return [];
@@ -9,7 +14,7 @@ async function hent() {
   try {
     const s = await fetch(k.u + '/rest/v1/rpc/dh', { method: 'POST', signal: a.signal, headers: { apikey: k.k, 'Content-Type': 'application/json' }, body: JSON.stringify({ a: { o: 'nyt', p: k.p, s: k.s } }) });
     const j = await s.json();
-    return Array.isArray(j.l) ? j.l : [];
+    return (Array.isArray(j.l) ? j.l : []).map(x => ({ ...x, h: ret(String(x.h), k.d || {}) }));
   } finally { clearTimeout(t); }
 }
 
